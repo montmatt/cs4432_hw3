@@ -8,7 +8,6 @@ OFFSET_RANDOM_VALUE = 34
 JOIN_LOG_PATH = "join_log.txt"
 AGGREGATE_LOG_PATH = "aggregate_log.txt"
 
-
 class HashTable():
     """
     A HashTable is a dict of lists of records.
@@ -75,7 +74,7 @@ class HashTable():
         except:
             print(f"Failed to access block content with '{block_path}'.")
     
-    def insert_record(self, record_content) -> None:
+    def insert_record(self, record_content):
         if len(record_content) == 40:
             if self.on_random_value: # for equality join: make RandomV the key
                 bucket = self.hash_random_value(record_content)

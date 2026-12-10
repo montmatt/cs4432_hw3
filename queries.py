@@ -43,7 +43,7 @@ def equality_join():
 
                     print(f"Done with block {block_id}")
         
-        print("Done with equality join.\n")
+        print("Done with equality join.")
                      
     except:
         raise
@@ -105,7 +105,7 @@ def greater_than(dataset1_choice: str, dataset2_choice: str):
                 print(f"Done with {dataset1_choice}_{outer_block_id}")
 
         print(f"{greater_than_count}")
-        print("Done with greater than query.\n")
+        print("Done with greater-than query.")
     except:
         raise
 
@@ -145,7 +145,7 @@ def aggregate(function_str: str, dataset_choice: str):
                 results_file.write(f"Name{col2_key:03d}, {aggregate_result}\n")
                 print(f"Done with block {col2_key}")
             
-        print("Done with aggregation.\n")
+        print("Done with aggregation.")
                         
     except:
         raise
