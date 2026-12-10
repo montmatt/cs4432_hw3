@@ -61,42 +61,39 @@ def main():
             # - Section 4: [5] (important); [2], [4]
             # ---> min SQL commands length = 8, max SQL command length = 12
 
-            if args[10] == HASH_JOIN_STR: # "=" Section 2 Case: Hash-Based Join
-                equality_join()
-                continue
+            # Checking in reverse order to prevent checking out-of-index arguments
+            if args[5].upper() == HASH_AGGR_STR: # "GROUP", Section 4 Case: Hash-Based Aggregation
+                function_str = args[2][:3].upper() # should be just "SUM" or "AVG"
+                dataset_choice = args[4].upper() # either "A" or "B"
+
+                if not (function_str in HASH_VALID_AGGR_STRINGS 
+                        and dataset_choice in HASH_VALID_DATA_CHOICES):
+                    print(f"Unknown Command.\n{USAGE}")
+                    continue
+                
+                aggregate(function_str, dataset_choice)
             
             elif args[7] == LOOP_JOIN_STR: # ">", Section 3 Case: Block-Level Nested-Loop Join
-                dataset1_choice = args[6].upper() # either "A" or "B"
-                dataset2_choice = args[8].upper() # either "A" or "B", should be opposite of dataset_str1
+                dataset1_choice = args[6][:1].upper() # either "A" or "B"
+                dataset2_choice = args[8][:1].upper() # either "A" or "B", should be opposite of dataset_str1
 
                 if not (dataset1_choice in HASH_VALID_DATA_CHOICES 
                         and dataset2_choice in HASH_VALID_DATA_CHOICES):
                     print(f"Unknown Command.\n{USAGE}")
+                    continue
                 
                 if dataset1_choice == dataset2_choice:
                     print("I am not supporting greater than on just one dataset, bruh.")
-                    continue
+                
+                greater_than(dataset1_choice, dataset2_choice)
 
-
-
-                # TODO: Call nested join
-
-
-            elif args[5].upper() == HASH_AGGR_STR: # "GROUP", Section 4 Case: Hash-Based Aggregation
-                aggregate_function_str = args[2][:3].upper() # should be just "SUM" or "AVG"
-                dataset_choice = args[4].upper() # either "A" or "B"
-
-                if not (aggregate_function_str in HASH_VALID_AGGR_STRINGS 
-                        and dataset_choice in HASH_VALID_DATA_CHOICES):
-                    print(f"Unknown Command.\n{USAGE}")
-                    continue
-
-
-                # TODO: Call hash aggregate
+            elif args[10] == HASH_JOIN_STR: # "=" Section 2 Case: Hash-Based Join
+                equality_join()
 
             else:
                 print(f"Unknown Command.\n{USAGE}")
-                continue
+
+            continue
 
     except (EOFError, KeyboardInterrupt):
         print("\nExiting...")
